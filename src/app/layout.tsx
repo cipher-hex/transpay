@@ -22,10 +22,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://avail-nexus-demo-five.vercel.app/"),
   icons: {
     icon: [
-      { url: "/favicon.svg", sizes: "16x16", type: "image/svg" },
-      { url: "/favicon.svg", sizes: "32x32", type: "image/svg" },
-      { url: "/favicon.svg", sizes: "96x96", type: "image/svg" },
-      { url: "/favicon.svg", sizes: "any" },
+      { url: "/transpay logo.png", sizes: "16x16", type: "image/png" },
+      { url: "/transpay logo.png", sizes: "32x32", type: "image/png" },
+      { url: "/transpay logo.png", sizes: "96x96", type: "image/png" },
+      { url: "/transpay logo.png", sizes: "any" },
     ],
   },
   openGraph: {

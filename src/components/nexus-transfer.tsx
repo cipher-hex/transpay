@@ -452,9 +452,9 @@ const NexusTransfer = ({ isTestnet }: { isTestnet: boolean }) => {
   const isValidTransferAmount = state.amount && state.amount !== "";
 
   return (
-    <div className="flex flex-col gap-y-4 py-4">
+    <div className="flex flex-col gap-y-4 py-4 max-w-sm mx-auto w-full">
       {/* Payment ID Section */}
-      <Card className="border-none py-3 shadow-sm rounded-xl bg-muted/30">
+      <Card className="border-none py-3 shadow-sm rounded-xl bg-card">
         <CardHeader className="pb-3">
           <CardTitle className="text-lg flex items-center gap-2">
             <Search className="w-5 h-5" />
