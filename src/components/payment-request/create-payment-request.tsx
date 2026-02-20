@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback, useEffect, useMemo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,13 +19,8 @@ import { isAddress } from "viem";
 import { useAccount, useSwitchChain } from "wagmi";
 
 import { useCreatePaymentRequest } from "@/hooks/usePaymentRequest";
-import {
-  SUPPORTED_PAYMENT_TOKENS,
-  SUPPORTED_CHAINS,
-  formatPaymentId,
-  getTokenInfo,
-  BNB_CHAIN_ID,
-} from "@/constants/paymentRequest";
+import { useNexusChains } from "@/hooks/useNexusChains";
+import { formatPaymentId, BNB_CHAIN_ID } from "@/constants/paymentRequest";
 import {
   PaymentRequestFormData,
   PaymentRequestComponentProps,
@@ -67,8 +62,35 @@ const CreatePaymentRequest: React.FC<CreatePaymentRequestProps> = ({
   const { createPaymentRequest, isCreating, createError } =
     useCreatePaymentRequest(isTestnet);
 
-  // Supported tokens are now cross-chain
-  const supportedTokens = SUPPORTED_PAYMENT_TOKENS;
+  // Hook for fetching supported chains and tokens from Nexus SDK
+  const {
+    chains,
+    tokens,
+    isLoading: isChainsLoading,
+    error: chainsError,
+  } = useNexusChains();
+
+  const selectedChain = useMemo(
+    () => chains.find((chain) => chain.id === formData.chainId),
+    [chains, formData.chainId],
+  );
+
+  const selectedChainTokens = selectedChain?.tokens ?? [];
+
+  useEffect(() => {
+    if (!selectedChainTokens.length) return;
+
+    const tokenExists = selectedChainTokens.some(
+      (token) => token.symbol === formData.selectedToken,
+    );
+
+    if (!tokenExists) {
+      setFormData((prev) => ({
+        ...prev,
+        selectedToken: selectedChainTokens[0].symbol as SupportedPaymentToken,
+      }));
+    }
+  }, [selectedChainTokens, formData.selectedToken]);
 
   // Check and switch to appropriate network when component loads
   // Supports both Polygon and BNB Chain for payment requests
@@ -444,18 +466,41 @@ const CreatePaymentRequest: React.FC<CreatePaymentRequestProps> = ({
                     <SelectValue placeholder="Select Chain" />
                   </SelectTrigger>
                   <SelectContent className="rounded-xl">
-                    {SUPPORTED_CHAINS.map((chain) => (
-                      <SelectItem
-                        key={chain.id}
-                        value={chain.id.toString()}
-                        className="rounded-lg my-1 cursor-pointer"
-                      >
-                        <div className="flex items-center gap-2">
-                          <span className="text-lg">{chain.icon}</span>
-                          <span className="font-medium">{chain.name}</span>
-                        </div>
-                      </SelectItem>
-                    ))}
+                    {isChainsLoading ? (
+                      <div className="flex items-center justify-center p-4">
+                        <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                        <span className="text-sm text-muted-foreground">
+                          Loading chains...
+                        </span>
+                      </div>
+                    ) : chainsError ? (
+                      <div className="flex items-center justify-center p-4">
+                        <AlertTriangle className="w-4 h-4 text-destructive mr-2" />
+                        <span className="text-sm text-destructive">
+                          Failed to load chains
+                        </span>
+                      </div>
+                    ) : (
+                      chains.map((chain) => (
+                        <SelectItem
+                          key={chain.id}
+                          value={chain.id.toString()}
+                          className="rounded-lg my-1 cursor-pointer"
+                        >
+                          <div className="flex items-center gap-2">
+                            <img
+                              src={chain.logo}
+                              alt={chain.name}
+                              className="w-5 h-5 rounded-full"
+                              onError={(e) => {
+                                e.currentTarget.style.display = "none";
+                              }}
+                            />
+                            <span className="font-medium">{chain.name}</span>
+                          </div>
+                        </SelectItem>
+                      ))
+                    )}
                   </SelectContent>
                 </Select>
                 {validationErrors.chainId && (
@@ -484,23 +529,52 @@ const CreatePaymentRequest: React.FC<CreatePaymentRequestProps> = ({
                     <SelectValue placeholder="Select Token" />
                   </SelectTrigger>
                   <SelectContent className="rounded-xl">
-                    {SUPPORTED_PAYMENT_TOKENS.map((token) => {
-                      const tokenInfo = getTokenInfo(token);
-                      return (
+                    {isChainsLoading ? (
+                      <div className="flex items-center justify-center p-4">
+                        <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                        <span className="text-sm text-muted-foreground">
+                          Loading tokens...
+                        </span>
+                      </div>
+                    ) : chainsError ? (
+                      <div className="flex items-center justify-center p-4">
+                        <AlertTriangle className="w-4 h-4 text-destructive mr-2" />
+                        <span className="text-sm text-destructive">
+                          Failed to load tokens
+                        </span>
+                      </div>
+                    ) : selectedChainTokens.length === 0 ? (
+                      <div className="flex flex-col items-center justify-center p-4 text-center">
+                        <span className="text-sm text-muted-foreground">
+                          No tokens available for this chain
+                        </span>
+                      </div>
+                    ) : (
+                      selectedChainTokens.map((token) => (
                         <SelectItem
-                          key={token}
-                          value={token}
+                          key={token.symbol}
+                          value={token.symbol}
                           className="rounded-lg my-1 cursor-pointer"
                         >
                           <div className="flex items-center gap-2">
-                            <span className="font-medium">{token}</span>
+                            {token.logo && (
+                              <img
+                                src={token.logo}
+                                alt={token.symbol}
+                                className="w-5 h-5 rounded-full"
+                                onError={(e) => {
+                                  e.currentTarget.style.display = "none";
+                                }}
+                              />
+                            )}
+                            <span className="font-medium">{token.symbol}</span>
                             <span className="text-xs text-muted-foreground">
-                              {tokenInfo.name}
+                              {token.name}
                             </span>
                           </div>
                         </SelectItem>
-                      );
-                    })}
+                      ))
+                    )}
                   </SelectContent>
                 </Select>
                 {validationErrors.selectedToken && (
