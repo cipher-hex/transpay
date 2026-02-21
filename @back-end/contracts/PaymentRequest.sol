@@ -74,17 +74,25 @@ contract PaymentRequest is Ownable, ReentrancyGuard {
         nextPaymentId = 1000; // Start payment IDs from 1000
         
         // Initialize supported tokens
+        supportedTokens["ETH"] = true;
         supportedTokens["USDC"] = true;
         supportedTokens["USDT"] = true;
-        
+        supportedTokens["USDM"] = true;
+
         // Initialize supported blockchain IDs
-        supportedChains[1] = true;      // Ethereum
-        supportedChains[10] = true;     // Optimism
-        supportedChains[137] = true;    // Polygon
-        supportedChains[42161] = true;  // Arbitrum
-        supportedChains[43114] = true;  // Avalanche
-        supportedChains[8453] = true;   // Base
-        supportedChains[56] = true;     // BNB Chain
+        supportedChains[1] = true;        // Ethereum
+        supportedChains[10] = true;       // Optimism
+        supportedChains[56] = true;       // BNB Chain
+        supportedChains[137] = true;      // Polygon
+        supportedChains[143] = true;      // Monad
+        supportedChains[4114] = true;     // Citrea Mainnet
+        supportedChains[42161] = true;    // Arbitrum One
+        supportedChains[43114] = true;    // Avalanche
+        supportedChains[4326] = true;     // MegaETH
+        supportedChains[534352] = true;   // Scroll
+        supportedChains[8217] = true;     // Kaia Mainnet
+        supportedChains[8453] = true;     // Base
+        supportedChains[999] = true;      // Hyper EVM
     }
 
     /**
