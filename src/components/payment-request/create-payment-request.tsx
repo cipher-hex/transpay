@@ -77,6 +77,31 @@ const CreatePaymentRequest: React.FC<CreatePaymentRequestProps> = ({
 
   const selectedChainTokens = selectedChain?.tokens ?? [];
 
+  const isFormReady = useMemo(() => {
+    if (!formData.merchantAddress || !isAddress(formData.merchantAddress)) {
+      return false;
+    }
+
+    if (!formData.chainId) {
+      return false;
+    }
+
+    if (!formData.selectedToken) {
+      return false;
+    }
+
+    if (!formData.requestedAmount) {
+      return false;
+    }
+
+    const amount = parseFloat(formData.requestedAmount);
+    if (Number.isNaN(amount) || amount <= 0) {
+      return false;
+    }
+
+    return true;
+  }, [formData]);
+
   useEffect(() => {
     if (!selectedChainTokens.length) return;
 
@@ -624,7 +649,7 @@ const CreatePaymentRequest: React.FC<CreatePaymentRequestProps> = ({
             {/* Submit Button */}
             <Button
               type="submit"
-              disabled={!isConnected || isCreating}
+              disabled={!isConnected || isCreating || !isFormReady}
               className="w-full h-12 rounded-xl text-lg font-semibold shadow-lg hover:shadow-xl transition-all"
             >
               {isCreating ? (
