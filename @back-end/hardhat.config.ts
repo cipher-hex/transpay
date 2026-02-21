@@ -57,12 +57,18 @@ const config: HardhatUserConfig = {
       accounts: getPrivateKey() ? [getPrivateKey()!] : [],
       chainId: 56,
     },
+    arbitrum: {
+      url: process.env.ARBITRUM_RPC_URL || "https://arb1.arbitrum.io/rpc",
+      accounts: getPrivateKey() ? [getPrivateKey()!] : [],
+      chainId: 42161,
+    },
   },
   etherscan: {
     apiKey: {
       polygon: process.env.POLYGONSCAN_API_KEY || "",
       polygonAmoy: process.env.POLYGONSCAN_API_KEY || "",
       bsc: process.env.BSCSCAN_API_KEY || "",
+      arbitrumOne: process.env.ARBISCAN_API_KEY || "",
     },
     customChains: [
       {

@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nexus Upgrade",
+  title: "Transpay",
   description:
     "Allow users to seamlessly move tokens into your dApp, no bridging, and no confusion. Connect your wallet to experience the Nexus Effect.",
   metadataBase: new URL("https://avail-nexus-demo-five.vercel.app/"),
@@ -43,21 +43,21 @@ export const metadata: Metadata = {
         url: "/headless-meta.jpg",
         width: 1080,
         height: 1080,
-        alt: "Nexus upgrade",
+        alt: "Transpay",
         type: "image/jpeg",
       },
       {
         url: "/headless-meta.jpg",
         width: 1080,
         height: 1350,
-        alt: "Nexus upgrade",
+        alt: "Transpay",
         type: "image/jpeg",
       },
       {
         url: "/headless-meta.jpg",
         width: 398,
         height: 208,
-        alt: "Nexus upgrade",
+        alt: "Transpay",
         type: "image/jpeg",
       },
     ],

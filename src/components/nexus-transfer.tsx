@@ -37,10 +37,8 @@ import {
 import {
   formatPaymentId,
   parsePaymentId,
-  getTokenInfo,
   getChainInfo,
-  POLYGON_CHAIN_ID,
-  BNB_CHAIN_ID,
+  ARBITRUM_CHAIN_ID,
   PAYMENT_STATUS_LABELS,
 } from "@/constants/paymentRequest";
 import { PaymentStatus, PaymentLoadingState } from "@/types/payment-request";
@@ -100,7 +98,7 @@ const NexusTransfer = ({ isTestnet }: { isTestnet: boolean }) => {
   const { getPaymentRequest } = useGetPaymentRequest(
     null,
     isTestnet,
-    BNB_CHAIN_ID,
+    ARBITRUM_CHAIN_ID,
   );
   const { markAsPaid, isMarking } = useMarkPaymentAsPaid(isTestnet);
 
@@ -188,8 +186,8 @@ const NexusTransfer = ({ isTestnet }: { isTestnet: boolean }) => {
       return;
     }
 
-    // Check if connected to BNB Chain Mainnet
-    const targetChainId = BNB_CHAIN_ID; // 56
+    // Check if connected to Arbitrum Mainnet
+    const targetChainId = ARBITRUM_CHAIN_ID; // 42161
     console.log("🌐 [Load Payment] Current chain:", chain?.id);
     console.log("🌐 [Load Payment] Target chain:", targetChainId);
 
@@ -197,7 +195,7 @@ const NexusTransfer = ({ isTestnet }: { isTestnet: boolean }) => {
       console.warn("⚠️ [Load Payment] Wrong network detected");
 
       toast.error("Wrong Network", {
-        description: `Please switch to BNB Chain Mainnet to load payment requests`,
+        description: `Please switch to Arbitrum Mainnet to load payment requests`,
       });
 
       // Attempt to switch network
@@ -205,7 +203,7 @@ const NexusTransfer = ({ isTestnet }: { isTestnet: boolean }) => {
         console.log("🔄 [Load Payment] Attempting to switch network...");
         await switchChain({ chainId: targetChainId });
         console.log("✅ [Load Payment] Network switched successfully");
-        toast.success("Switched to BNB Chain Mainnet");
+        toast.success("Switched to Arbitrum Mainnet");
         // Continue with loading after successful switch
       } catch (error: any) {
         console.error("❌ [Load Payment] Failed to switch network:", error);
@@ -213,7 +211,7 @@ const NexusTransfer = ({ isTestnet }: { isTestnet: boolean }) => {
           ...prevState,
           paymentLoading: {
             ...prevState.paymentLoading,
-            error: "Please switch to BNB Chain Mainnet in your wallet",
+            error: "Please switch to Arbitrum Mainnet in your wallet",
           },
         }));
         return;

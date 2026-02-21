@@ -20,7 +20,7 @@ import {
   formatPaymentId,
   parsePaymentId,
   getChainInfo,
-  BNB_CHAIN_ID,
+  ARBITRUM_CHAIN_ID,
   PAYMENT_STATUS_LABELS,
 } from "@/constants/paymentRequest";
 import { PaymentStatus } from "@/types/payment-request";
@@ -79,7 +79,7 @@ const PaymentLoader: React.FC<PaymentLoaderProps> = ({
   const { getPaymentRequest } = useGetPaymentRequest(
     null,
     isTestnet,
-    BNB_CHAIN_ID,
+    ARBITRUM_CHAIN_ID,
   );
 
   const handlePaymentIdChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -93,19 +93,19 @@ const PaymentLoader: React.FC<PaymentLoaderProps> = ({
       return;
     }
 
-    const targetChainId = BNB_CHAIN_ID;
+    const targetChainId = ARBITRUM_CHAIN_ID;
 
     if (chain?.id !== targetChainId) {
       toast.error("Wrong Network", {
         description:
-          "Please switch to BNB Chain Mainnet to load payment requests",
+          "Please switch to Arbitrum Mainnet to load payment requests",
       });
 
       try {
         await switchChain({ chainId: targetChainId });
-        toast.success("Switched to BNB Chain Mainnet");
+        toast.success("Switched to Arbitrum Mainnet");
       } catch (error: any) {
-        setError("Please switch to BNB Chain Mainnet in your wallet");
+        setError("Please switch to Arbitrum Mainnet in your wallet");
         return;
       }
     }

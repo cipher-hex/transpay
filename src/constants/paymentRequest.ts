@@ -29,6 +29,14 @@ export const PAYMENT_REQUEST_CONTRACT_ADDRESS_BNB =
   "0x78252F885Be985e9F9B96FADCe971Ee801cDD06B" as const;
 
 /**
+ * PaymentRequest contract address on Arbitrum mainnet
+ * Deployed on Arbitrum at block (latest)
+ * Deployment timestamp: 2025-02-21
+ */
+export const PAYMENT_REQUEST_CONTRACT_ADDRESS_ARBITRUM =
+  "0x7B5b425994FBcd9F464347bb02361Ab6edb4B7a1" as const;
+
+/**
  * Polygon Chain ID (where the PaymentRequest contract is deployed)
  */
 export const POLYGON_CHAIN_ID = 137;
@@ -42,6 +50,11 @@ export const BNB_CHAIN_ID = 56;
  * Polygon Amoy Testnet Chain ID
  */
 export const POLYGON_AMOY_CHAIN_ID = 80002;
+
+/**
+ * Arbitrum Chain ID (where the PaymentRequest contract is also deployed)
+ */
+export const ARBITRUM_CHAIN_ID = 42161;
 
 /**
  * Supported blockchain networks for payment requests
@@ -650,7 +663,7 @@ export const PAYMENT_REQUEST_ABI = [
 /**
  * Helper function to get contract address based on network
  * @param isTestnet - Whether to use testnet contract
- * @param chainId - Optional chain ID to get specific chain contract (defaults to Polygon)
+ * @param chainId - Optional chain ID to get specific chain contract (defaults to Arbitrum)
  */
 export const getPaymentRequestContractAddress = (
   isTestnet: boolean,
@@ -665,8 +678,13 @@ export const getPaymentRequestContractAddress = (
     return PAYMENT_REQUEST_CONTRACT_ADDRESS_BNB as `0x${string}`;
   }
 
-  // Default to Polygon mainnet
-  return PAYMENT_REQUEST_CONTRACT_ADDRESS as `0x${string}`;
+  // Return Polygon contract if chainId is 137
+  if (chainId === POLYGON_CHAIN_ID) {
+    return PAYMENT_REQUEST_CONTRACT_ADDRESS as `0x${string}`;
+  }
+
+  // Default to Arbitrum mainnet (new primary deployment)
+  return PAYMENT_REQUEST_CONTRACT_ADDRESS_ARBITRUM as `0x${string}`;
 };
 
 /**

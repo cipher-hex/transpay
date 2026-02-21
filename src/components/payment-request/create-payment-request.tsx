@@ -20,7 +20,7 @@ import { useAccount, useSwitchChain } from "wagmi";
 
 import { useCreatePaymentRequest } from "@/hooks/usePaymentRequest";
 import { useNexusChains } from "@/hooks/useNexusChains";
-import { formatPaymentId, BNB_CHAIN_ID } from "@/constants/paymentRequest";
+import { formatPaymentId, ARBITRUM_CHAIN_ID } from "@/constants/paymentRequest";
 import {
   PaymentRequestFormData,
   PaymentRequestComponentProps,
@@ -43,7 +43,7 @@ const CreatePaymentRequest: React.FC<CreatePaymentRequestProps> = ({
   // Form state (extended with chain selection)
   const [formData, setFormData] = useState<PaymentRequestFormData>({
     merchantAddress: "" as `0x${string}`,
-    chainId: 56, // Default to BNB Chain
+    chainId: 42161, // Default to Arbitrum
     selectedToken: "USDC" as SupportedPaymentToken,
     requestedAmount: "",
   });
@@ -126,9 +126,9 @@ const CreatePaymentRequest: React.FC<CreatePaymentRequestProps> = ({
         return;
       }
 
-      // Use only BNB Chain for payment requests
-      const supportedChainIds = [BNB_CHAIN_ID];
-      const defaultChainId = BNB_CHAIN_ID; // Default to BNB Chain
+      // Use only Arbitrum for payment requests
+      const supportedChainIds = [ARBITRUM_CHAIN_ID];
+      const defaultChainId = ARBITRUM_CHAIN_ID; // Default to Arbitrum
 
       console.log("🌐 [Payment Request] Current chain:", chain.id);
       console.log("🌐 [Payment Request] Supported chains:", supportedChainIds);
@@ -137,14 +137,14 @@ const CreatePaymentRequest: React.FC<CreatePaymentRequestProps> = ({
         console.warn("⚠️ [Payment Request] Wrong network detected");
 
         toast.error("Wrong Network", {
-          description: "Switching to BNB Chain Mainnet...",
+          description: "Switching to Arbitrum Mainnet...",
         });
 
         try {
           console.log("🔄 [Payment Request] Attempting to switch network...");
           await switchChain({ chainId: defaultChainId });
           console.log("✅ [Payment Request] Network switched successfully");
-          toast.success("Switched to BNB Chain Mainnet", {
+          toast.success("Switched to Arbitrum Mainnet", {
             description: "You can now create payment requests",
           });
         } catch (error: any) {
@@ -154,7 +154,7 @@ const CreatePaymentRequest: React.FC<CreatePaymentRequestProps> = ({
           );
           toast.error("Network Switch Required", {
             description:
-              "Please switch to BNB Chain in your wallet to create payment requests",
+              "Please switch to Arbitrum in your wallet to create payment requests",
             duration: 5000,
           });
         }
@@ -217,18 +217,18 @@ const CreatePaymentRequest: React.FC<CreatePaymentRequestProps> = ({
         return;
       }
 
-      // Check if on correct network before submitting (only BNB Chain)
-      const supportedChainIds = [BNB_CHAIN_ID];
+      // Check if on correct network before submitting (only Arbitrum)
+      const supportedChainIds = [ARBITRUM_CHAIN_ID];
       if (chain?.id && !supportedChainIds.includes(chain.id)) {
         console.warn("⚠️ [Create Form] Wrong network detected");
         toast.error("Wrong Network", {
-          description: "Please switch to BNB Chain to create payment requests",
+          description: "Please switch to Arbitrum to create payment requests",
         });
 
         try {
           console.log("🔄 [Create Form] Attempting to switch network...");
-          await switchChain({ chainId: BNB_CHAIN_ID });
-          toast.success("Switched to BNB Chain Mainnet");
+          await switchChain({ chainId: ARBITRUM_CHAIN_ID });
+          toast.success("Switched to Arbitrum Mainnet");
         } catch (error) {
           console.error("❌ [Create Form] Failed to switch network:", error);
           return;
@@ -271,7 +271,7 @@ const CreatePaymentRequest: React.FC<CreatePaymentRequestProps> = ({
           // Reset form
           setFormData({
             merchantAddress: "" as `0x${string}`,
-            chainId: 137, // Reset to Polygon
+            chainId: 42161, // Reset to Arbitrum
             selectedToken: "USDC",
             requestedAmount: "",
           });

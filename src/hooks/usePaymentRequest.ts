@@ -19,6 +19,7 @@ import {
   POLYGON_CHAIN_ID,
   POLYGON_AMOY_CHAIN_ID,
   BNB_CHAIN_ID,
+  ARBITRUM_CHAIN_ID,
   formatPaymentId,
 } from "@/constants/paymentRequest";
 import {
@@ -88,9 +89,11 @@ export const useCreatePaymentRequest = (isTestnet: boolean = false) => {
 
       try {
         // Determine target chain ID based on testnet flag
-        const targetChainId = isTestnet ? POLYGON_AMOY_CHAIN_ID : BNB_CHAIN_ID;
+        const targetChainId = isTestnet
+          ? POLYGON_AMOY_CHAIN_ID
+          : ARBITRUM_CHAIN_ID;
 
-        // Get contract address for the specific chain (supports BNB and Polygon)
+        // Get contract address for the specific chain (supports Arbitrum, BNB and Polygon)
         const contractAddress = getPaymentRequestContractAddress(
           isTestnet,
           targetChainId,
@@ -437,9 +440,11 @@ export const useMarkPaymentAsPaid = (isTestnet: boolean = false) => {
 
       try {
         // Determine target chain ID based on testnet flag
-        const targetChainId = isTestnet ? POLYGON_AMOY_CHAIN_ID : BNB_CHAIN_ID;
+        const targetChainId = isTestnet
+          ? POLYGON_AMOY_CHAIN_ID
+          : ARBITRUM_CHAIN_ID;
 
-        // Get contract address for the specific chain (supports BNB and Polygon)
+        // Get contract address for the specific chain (supports Arbitrum, BNB and Polygon)
         const contractAddress = getPaymentRequestContractAddress(
           isTestnet,
           targetChainId,
